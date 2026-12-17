@@ -1,0 +1,426 @@
+.jr-dialog,
+.jr-xr {
+  --jr-accent: #087c69;
+  --jr-border: #dbe4e2;
+  --jr-muted: #61706e;
+  --jr-ink: #182f2c;
+  background: #fff;
+  color: var(--jr-ink);
+  font-size: 1rem;
+  font-family: inherit;
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+  box-sizing: border-box;
+  text-align: left;
+}
+.jr-dialog {
+  width: min(540px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100vh - 36px);
+  max-height: calc(100dvh - 36px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 20px 100px #0a201d38;
+  overscroll-behavior: contain;
+  z-index: 2000;
+  overflow: auto;
+}
+.jr-dialog.jr-wide {
+  width: min(840px, calc(100vw - 28px));
+}
+.jr-dialog:not([open]),
+.jr-dialog [hidden],
+.jr-xr[hidden],
+.jr-xr [hidden] {
+  display: none !important;
+}
+.jr-dialog::backdrop {
+  background: #14272364;
+  backdrop-filter: blur(3px);
+}
+.jr-dialog *,
+.jr-xr * {
+  box-sizing: border-box;
+}
+.jr-dialog button,
+.jr-xr button,
+.jr-dialog input {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+.jr-dialog button,
+.jr-xr button {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  min-height: 42px;
+  background: white;
+  border: 1px solid var(--jr-border);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  text-align: center;
+  line-height: 1.4;
+  white-space: normal;
+  color: var(--jr-ink);
+}
+.jr-dialog button:disabled,
+.jr-xr button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.jr-dialog button:not(:disabled):hover,
+.jr-xr button:not(:disabled):hover {
+  filter: brightness(0.97);
+}
+.jr-dialog button.jr-main,
+.jr-xr button.jr-main {
+  background: var(--jr-accent);
+  color: #fff;
+  border-color: transparent;
+}
+.jr-dialog button.jr-flat {
+  background: transparent;
+  border: 0;
+  color: var(--jr-muted);
+  padding-inline: 6px;
+}
+.jr-dialog :focus-visible,
+.jr-xr :focus-visible {
+  outline: 3px solid #4ec9b8;
+  outline-offset: 2px;
+}
+.jr-dialog .jr-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 24px 0;
+}
+.jr-dialog .jr-head > svg {
+  color: var(--jr-accent);
+}
+.jr-dialog .jr-head h2 {
+  margin: 0;
+  letter-spacing: -0.035em;
+  font-size: 1.25rem;
+  font-weight: 750;
+  line-height: 1.4;
+}
+.jr-dialog button.jr-close {
+  margin-left: auto;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 6px;
+  border: 0;
+  background: #f3f6f5;
+  border-radius: 50%;
+  color: var(--jr-muted);
+}
+.jr-dialog .jr-body {
+  padding: 16px 24px 24px;
+}
+.jr-dialog .jr-note {
+  margin: 12px 0 0;
+  font-size: 0.875rem;
+  color: var(--jr-muted);
+  line-height: 1.65;
+}
+.jr-dialog .jr-error {
+  margin: 0 0 14px;
+  font-size: 0.875rem;
+  font-weight: 550;
+  color: #96341f;
+  background: #fff2eb;
+  border-radius: 9px;
+  padding: 10px 14px;
+}
+.jr-dialog .jr-drop {
+  width: 100%;
+  background: #f2faf8;
+  border: 1.5px dashed #80c2b5;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 16px;
+  gap: 5px;
+  font-size: 1rem;
+  color: var(--jr-accent);
+}
+.jr-dialog .jr-drop svg {
+  margin-bottom: 6px;
+}
+.jr-dialog .jr-drop.jr-over {
+  background: #dff6ef;
+}
+.jr-dialog .jr-drop span {
+  font-size: 0.875rem;
+  font-weight: 450;
+  color: var(--jr-muted);
+}
+.jr-dialog .jr-choice {
+  margin-top: 18px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  border: 1px solid var(--jr-border);
+  border-radius: 14px;
+  padding: 17px;
+}
+.jr-dialog .jr-choice .jr-note {
+  margin: 3px 0 0;
+}
+.jr-dialog .jr-choice b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.jr-dialog .jr-choice button {
+  flex-shrink: 0;
+}
+.jr-dialog .jr-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.jr-dialog .jr-foot button:first-child {
+  margin-right: auto;
+}
+.jr-dialog .jr-foot button:only-child {
+  margin-left: auto;
+}
+.jr-dialog .jr-config {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.9375rem;
+  margin-bottom: 14px;
+}
+.jr-dialog .jr-config label {
+  font-weight: 600;
+}
+.jr-dialog .jr-config input {
+  display: inline-block;
+  padding: 6px 9px;
+  border: 1px solid var(--jr-border);
+  min-height: 40px;
+  background: #fff;
+  border-radius: 8px;
+  max-width: 108px;
+  text-align: right;
+  font-size: 1rem;
+  margin: 0;
+}
+.jr-dialog .jr-config button {
+  min-height: 36px;
+  padding: 5px 10px;
+  font-size: 0.875rem;
+  color: var(--jr-muted);
+  background: #f8faf9;
+}
+.jr-dialog .jr-config span {
+  margin-right: 6px;
+}
+.jr-dialog .jr-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #eff3f2;
+}
+.jr-dialog .jr-photo {
+  position: relative;
+  max-width: 100%;
+  min-width: 0;
+  line-height: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+  touch-action: none;
+}
+.jr-dialog .jr-photo > img {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+.jr-dialog .jr-photo > svg,
+.jr-xr > svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.jr-dialog .jr-photo button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 36px;
+  min-height: 36px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  background: transparent;
+}
+.jr-dialog .jr-photo button::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--point);
+  border: 2px solid white;
+  box-shadow: 0 1px 6px #12171494;
+}
+.jr-dialog .jr-photo button:active {
+  cursor: grabbing;
+}
+.jr-dialog .jr-stage canvas {
+  position: absolute;
+  display: block;
+  width: 102px;
+  height: 102px;
+  max-width: none;
+  top: 10px;
+  right: 10px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 10px #0004;
+  pointer-events: none;
+}
+.jr-dialog .jr-guide {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  min-height: 40px;
+  margin-top: 10px;
+}
+.jr-dialog .jr-guide > [role='status'] {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+}
+.jr-dialog .jr-dot {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  background: var(--point);
+  border-radius: 50%;
+}
+.jr-dialog .jr-guide button {
+  font-size: 0.875rem;
+  min-height: 34px;
+}
+.jr-dialog .jr-answer {
+  color: var(--jr-accent);
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+.jr-dialog .jr-ar-result {
+  text-align: center;
+  border-radius: 12px;
+  padding: 24px;
+  background: #eff9f7;
+  color: var(--jr-accent);
+  font-weight: 700;
+  font-size: 2rem;
+}
+.jr-xr {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: column;
+  background: transparent !important;
+  padding: calc(env(safe-area-inset-top, 0px) + 36px) 20px calc(env(safe-area-inset-bottom, 0px) + 36px);
+  pointer-events: auto;
+}
+.jr-xr .jr-hud {
+  border-radius: 12px;
+  color: #fff;
+  background: #112524d9;
+  padding: 12px 18px;
+  max-width: 440px;
+  text-align: center;
+  margin: 0;
+  pointer-events: auto;
+}
+.jr-xr .jr-hud strong {
+  display: block;
+  font-size: 1.5rem;
+}
+.jr-xr .jr-hud div {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.jr-xr button {
+  min-height: 46px;
+}
+@media (max-width: 560px) {
+  .jr-dialog .jr-head {
+    padding: 16px 16px 0;
+  }
+  .jr-dialog .jr-body {
+    padding: 12px 16px 18px;
+  }
+  .jr-dialog .jr-config {
+    gap: 6px;
+  }
+  .jr-dialog .jr-config input {
+    max-width: 85px;
+  }
+  .jr-dialog .jr-drop {
+    padding: 24px 10px;
+  }
+  .jr-dialog .jr-choice {
+    padding: 14px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .jr-dialog .jr-choice button {
+    width: 100%;
+    margin-top: 6px;
+  }
+  .jr-dialog .jr-guide {
+    font-size: 0.875rem;
+  }
+  .jr-dialog button {
+    padding: 8px 11px;
+  }
+  .jr-dialog .jr-foot {
+    margin-top: 14px;
+  }
+  .jr-dialog .jr-note {
+    margin-top: 8px;
+  }
+}

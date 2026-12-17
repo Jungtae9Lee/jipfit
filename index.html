@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#087c69" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="집핏" />
+    <title>집핏 · 우리 집 공간 플래너</title>
+    <meta
+      name="description"
+      content="가구를 실측한 방에 배치하고 임장 사진과 체크리스트를 매물별로 기록하세요."
+    />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/icon192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preload" href="assets/font.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="measure.css" />
+    <link rel="stylesheet" href="checklist.css" />
+    <script defer src="icons.js"></script>
+    <script defer src="assets/sprites.js"></script>
+    <script defer src="scene.js"></script>
+    <script defer src="measure.js"></script>
+    <script defer src="checklist.js"></script>
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="wrap bar-in">
+        <button type="button" data-a="home" class="wordmark">
+          <img width="36" height="36" alt="" src="assets/mark.svg" />집핏
+        </button>
+        <nav id="navigation" aria-label="주 메뉴"></nav>
+        <div id="tools" class="row"></div>
+      </div>
+    </header>
+    <main class="wrap" id="app"><div class="start">공간을 불러오고 있어요.</div></main>
+    <dialog id="modal" aria-labelledby="modTitle"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
