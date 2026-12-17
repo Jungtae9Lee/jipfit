@@ -1158,6 +1158,8 @@ async function boot() {
   }
   if (!data) data = sample();
   render();
+  // Canvas labels need a repaint when the webfont arrives after the sprites.
+  document.fonts.ready.then(() => renderer?.redraw());
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 boot();

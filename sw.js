@@ -1,5 +1,5 @@
 // Cache only the app shell and illustrations. Measurements and photos live in IndexedDB.
-const VERSION = 'jungtae9lee-pages-jipfit-v1.0.0';
+const VERSION = 'jungtae9lee-pages-jipfit-v1.0.1';
 self.importScripts('./assets/sprites.js');
 const paths = [
   './',
